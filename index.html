@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Gorgeous</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+
+<style>
+body{
+    margin:0;
+    font-family:'Poppins',sans-serif;
+    background:linear-gradient(135deg,#ff758c,#ff7eb3);
+    color:white;
+    text-align:center;
+    overflow-x:hidden;
+}
+
+/* LOCK SCREEN */
+#lockScreen{
+    position:fixed;
+    inset:0;
+    background:#ff758c;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    z-index:1000;
+}
+
+input{
+    padding:12px;
+    border:none;
+    border-radius:8px;
+    margin-top:10px;
+    text-align:center;
+    font-size:16px;
+}
+
+button{
+    padding:10px 20px;
+    border:none;
+    border-radius:25px;
+    margin-top:15px;
+    background:white;
+    color:#ff4b6e;
+    cursor:pointer;
+}
+
+/* MAIN */
+.container{
+    max-width:900px;
+    margin:auto;
+    padding:20px;
+}
+
+h1{
+    font-family:'Dancing Script',cursive;
+    font-size:2.5rem;
+}
+
+/* Animated name */
+.name{
+    font-size:2rem;
+    font-weight:bold;
+    background:linear-gradient(90deg,#fff,#ffe6f0,#fff);
+    background-size:200%;
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    animation:shine 3s linear infinite;
+}
+
+.from{
+    margin-top:5px;
+    font-size:1.2rem;
+    opacity:.9;
+    animation:fade 3s infinite alternate;
+}
+
+@keyframes shine{
+    0%{background-position:0%}
+    100%{background-position:200%}
+}
+
+@keyframes fade{
+    from{opacity:.6}
+    to{opacity:1}
+}
+
+/* LETTER */
+.letter{
+    margin-top:30px;
+    background:white;
+    color:#333;
+    border-radius:10px;
+    padding:20px;
+    transform:scale(0);
+    transition:.8s;
+}
+
+.letter.show{
+    transform:scale(1);
+}
+
+/* GALLERY */
+.gallery{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:10px;
+    margin-top:30px;
+}
+
+.gallery img{
+    width:100%;
+    border-radius:12px;
+    object-fit:cover;
+    aspect-ratio:1/1;
+}
+
+/* POPUP */
+.popup{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.85);
+    justify-content:center;
+    align-items:center;
+}
+
+.popup img{
+    max-width:90%;
+    max-height:90%;
+}
+
+/* HEARTS */
+.heart{
+    position:fixed;
+    bottom:-10px;
+    font-size:14px;
+    animation:floatUp 6s linear infinite;
+    pointer-events:none;
+}
+
+@keyframes floatUp{
+    to{
+        transform:translateY(-110vh);
+        opacity:0;
+    }
+}
+
+/* SURPRISE */
+#surprise{
+    display:none;
+    margin-top:20px;
+    font-style:italic;
+}
+
+@media(max-width:600px){
+    h1{font-size:2rem}
+    .name{font-size:1.5rem}
+}
+</style>
+</head>
+
+<body onclick="firework(event)">
+
+<!-- PASSWORD SCREEN -->
+<div id="lockScreen">
+    <h2>Enter Password ❤️</h2>
+    <input type="password" id="pass" placeholder="Password" autofocus>
+    <button onclick="unlock()">Open</button>
+</div>
+
+<!-- MUSIC -->
+<audio id="music" loop>
+<source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+
+<h1>Happy Birthday Gorgeous</h1>
+
+<div class="name">Tasfia Afrin Zinat ✨</div>
+<div class="from">From S. Nahian ❤️</div>
+
+<button onclick="openLetter()">Open Letter 💌</button>
+
+<div class="letter" id="letter">
+
+February 19, 2026<br><br>
+
+Dearest Afrin,<br><br>
+
+Happy Birthday!<br><br>
+
+Today isn’t just a celebration of the day you were born; it’s a celebration of the person you’ve become and the incredible journey you’re on. I wanted to take a moment to send some warmth your way and remind you of just how much light you bring into the world.<br><br>
+
+<b>The Year Ahead</b><br>
+Life has a way of moving fast, and it’s easy to get caught up in the "what’s next." But as you step into this new year of your life, I hope you take a second to look back at how much you’ve grown. You have a resilience and a spark that are uniquely yours—don't ever let the noise of the world dim that.<br><br>
+
+<b>A Little Motivation for Your Journey</b><br>
+
+Trust Your Pace: You don’t have to have everything figured out today. Great things take time.<br><br>
+Embrace the Bold: Take the risks that make your heart beat faster.<br><br>
+Protect Your Magic: Surround yourself with people who fuel your fire.<br><br>
+
+"The future belongs to those who believe in the beauty of their dreams." — Eleanor Roosevelt<br><br>
+
+Enjoy every second of your special day. You deserve it all.<br><br>
+
+With all my warmth and best wishes,<br>
+S. Nahian
+
+</div>
+
+<button onclick="showSurprise()">Surprise 🎁</button>
+
+<div id="surprise">
+To the girl who makes "stunning" look like a breeze,<br>
+May your day bring you laughter and moments of ease.<br>
+Here’s to another year of you owning the room,<br>
+And staying the brightest flower in full, gorgeous bloom.
+</div>
+
+<h2>Memories 📸</h2>
+
+<div class="gallery">
+<img src="photo1.jpg" onclick="pop(this.src)">
+<img src="photo2.jpg" onclick="pop(this.src)">
+<img src="photo3.jpg" onclick="pop(this.src)">
+<img src="photo4.jpg" onclick="pop(this.src)">
+<img src="photo5.jpg" onclick="pop(this.src)">
+<img src="photo6.jpg" onclick="pop(this.src)">
+<img src="photo7.jpg" onclick="pop(this.src)">
+<img src="photo8.jpg" onclick="pop(this.src)">
+<img src="photo9.jpg" onclick="pop(this.src)">
+<img src="photo10.jpg" onclick="pop(this.src)">
+<img src="photo11.jpg" onclick="pop(this.src)">
+<img src="photo12.jpg" onclick="pop(this.src)">
+</div>
+
+</div>
+
+<div class="popup" id="popup" onclick="closePop()">
+<img id="popImg">
+</div>
+
+<canvas id="canvas"></canvas>
+
+<script>
+
+/* PASSWORD CONFIG — CHANGE HERE ONLY IF NEEDED */
+const PASSWORD = "afrin2026";
+
+function unlock(){
+    const input = document.getElementById("pass").value;
+    if(input === PASSWORD){
+        document.getElementById("lockScreen").style.display="none";
+        document.getElementById("music").play();
+    }else{
+        alert("Wrong password");
+    }
+}
+
+/* LETTER */
+function openLetter(){
+    document.getElementById("letter").classList.add("show");
+}
+
+/* SURPRISE */
+function showSurprise(){
+    document.getElementById("surprise").style.display="block";
+}
+
+/* GALLERY */
+function pop(src){
+    document.getElementById("popup").style.display="flex";
+    document.getElementById("popImg").src=src;
+}
+function closePop(){
+    document.getElementById("popup").style.display="none";
+}
+
+/* HEARTS */
+function createHeart(){
+    const h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML="❤️ Afrin";
+    h.style.left=Math.random()*100+"vw";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),6000);
+}
+setInterval(createHeart,400);
+
+/* FIREWORKS */
+const canvas=document.getElementById("canvas");
+const ctx=canvas.getContext("2d");
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+function firework(e){
+    for(let i=0;i<20;i++){
+        let x=e.clientX;
+        let y=e.clientY;
+        let dx=(Math.random()-.5)*6;
+        let dy=(Math.random()-.5)*6;
+        particle(x,y,dx,dy);
+    }
+}
+
+function particle(x,y,dx,dy){
+    let life=60;
+    function draw(){
+        if(life--<=0) return;
+        ctx.fillStyle="white";
+        ctx.beginPath();
+        ctx.arc(x,y,2,0,Math.PI*2);
+        ctx.fill();
+        x+=dx;
+        y+=dy;
+        requestAnimationFrame(draw);
+    }
+    draw();
+}
+
+/* iOS MUSIC */
+window.addEventListener("click",()=>{
+    document.getElementById("music").play();
+},{once:true});
+
+</script>
+
+</body>
+</html>
